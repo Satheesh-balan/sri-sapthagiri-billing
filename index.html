@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Sapthagiri Billing System</title>
+    <!-- Modern Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for DQL Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Main Sidebar -->
+        <aside class="app-sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                <span class="logo-text">Sri Sapthagiri<span>Billing</span></span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-grip-vertical"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-target="billing-customer">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Customer Bill</span>
+                </a>
+                <a href="#" class="nav-item" data-target="billing-project">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Project Bill</span>
+                </a>
+                <a href="#" class="nav-item" data-target="billing-shop">
+                    <i class="fa-solid fa-shop"></i>
+                    <span>Shop Bill</span>
+                </a>
+                <a href="#" class="nav-item" data-target="dql">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>DQL Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-target="settings">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="theme-toggle" id="theme-toggle-btn">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Dark Mode</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-search">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-profile">
+                    <div class="current-date">
+                        <i class="fa-regular fa-calendar-days"></i>
+                        <span id="header-date-string">Tuesday, May 26, 2026</span>
+                    </div>
+                    <div class="system-status">
+                        <span class="status-indicator online"></span>
+                        <span>Active System</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Views Wrapper -->
+            <div class="view-content">
+
+                <!-- 1. DASHBOARD VIEW (Switchboard matching the user's sketch) -->
+                <section id="view-dashboard" class="app-view active">
+                    <div class="dashboard-hero">
+                        <h2>Welcome to Industrial Billing System</h2>
+                        <p>Streamline sales operations, manage pricing matrices, and query historic performance.</p>
+                    </div>
+
+                    <!-- 3 Primary Entry Cards -->
+                    <div class="tally-switchboard-grid">
+                        <div class="tally-card costemer-card" data-action="billing-customer">
+                            <div class="card-icon"><i class="fa-solid fa-user-tie"></i></div>
+                            <div class="card-title">CUSTOMER</div>
+                            <div class="card-description">Create quotations with customer pricing matrices and special discounts</div>
+                            <div class="card-tag">B2B Standard</div>
+                        </div>
+
+                        <div class="tally-card projects-card" data-action="billing-project">
+                            <div class="card-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                            <div class="card-title">PROJECTS</div>
+                            <div class="card-description">Contract-based billing with customized project discount and volume overrides</div>
+                            <div class="card-tag">Bulk Rate</div>
+                        </div>
+
+                        <div class="tally-card shops-card" data-action="billing-shop">
+                            <div class="card-icon"><i class="fa-solid fa-shop"></i></div>
+                            <div class="card-title">SHOPS</div>
+                            <div class="card-description">Fast retail billing for walk-in counter sales with direct discount caps</div>
+                            <div class="card-tag">Spot Retail</div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Switchboard Row -->
+                    <div class="tally-bottom-switchboard">
+                        <button class="switchboard-btn dql-btn" data-action="dql">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>DQL (Data Query Logic)</span>
+                        </button>
+                        <button class="switchboard-btn settings-btn" data-action="settings">
+                            <i class="fa-solid fa-gears"></i>
+                            <span>Settings</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Metrics Summary -->
+                    <div class="dashboard-stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <span class="stat-label">Total Monthly Sales (May)</span>
+                                <span class="stat-value" id="stat-monthly-sales">₹0.00</span>
+                            </div>
+                            <div class="stat-icon sales"><i class="fa-solid fa-wallet"></i></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <span class="stat-label">Quotations Generated</span>
+                                <span class="stat-value" id="stat-quotations-count">0</span>
+                            </div>
+                            <div class="stat-icon quotes"><i class="fa-solid fa-file-invoice"></i></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <span class="stat-label">Active Models</span>
+                                <span class="stat-value" id="stat-models-count">0</span>
+                            </div>
+                            <div class="stat-icon models"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. UNIFORM BILLING VIEW (Dynamic based on tab) -->
+                <section id="view-billing" class="app-view">
+                    <div class="billing-header-bar">
+                        <button class="back-to-dash-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</button>
+                        <h2 id="billing-module-title">Customer Quotation</h2>
+                    </div>
+
+                    <!-- Hierarchical CAT filter panel -->
+                    <div class="tally-cat-panel">
+                        <!-- Row 1: Main Category Tabs -->
+                        <div class="cat-main-tabs" id="cat-main-tabs">
+                            <button class="cat-tab active" data-catid="all"><i class="fa-solid fa-border-all"></i> ALL</button>
+                            <!-- Dynamic tabs populated via JS -->
+                        </div>
+                        <!-- Row 2: Sub-Category Chips -->
+                        <div class="cat-sub-chips" id="cat-sub-chips" style="display:none;">
+                            <!-- Populated via JS when a category tab is selected -->
+                        </div>
+                        <!-- Row 3: Product CAT grid -->
+                        <div class="cat-label">Quick Select Product ↓</div>
+                        <div class="cat-grid" id="billing-cat-grid">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <div class="quotation-form-card">
+                        <!-- Customer details fully removed for simplicity -->
+
+                        <!-- Billing Grid Table -->
+                        <div class="billing-table-wrapper">
+                            <table class="tally-billing-table" id="billing-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 50px;">SL.NO</th>
+                                        <th>ITEMS / PRODUCTS</th>
+                                        <th style="width: 70px;">UMO</th>
+                                        <th style="width: 80px;">QNTY</th>
+                                        <th style="width: 115px;" class="mrp-column">
+                                            <div class="th-toggle-content">
+                                                <span>MRP</span>
+                                                <button type="button" class="col-visibility-toggle" data-column="mrp" title="Toggle HIDE/UNHIDE MRP">
+                                                    <i class="fa-solid fa-eye"></i>
+                                                </button>
+                                            </div>
+                                        </th>
+                                        <th style="width: 115px;">BASIC PR</th>
+                                        <th style="width: 80px;" class="disc-column">DISC %</th>
+                                        <th style="width: 115px;" class="spldic-column">
+                                            <div class="th-toggle-content">
+                                                <span>SPL DIC %</span>
+                                                <button type="button" class="col-visibility-toggle" data-column="spldic" title="Toggle HIDE/UNHIDE Spl Discount">
+                                                    <i class="fa-solid fa-eye"></i>
+                                                </button>
+                                            </div>
+                                        </th>
+                                        <th style="width: 130px;">AMOUNT</th>
+                                        <th style="width: 42px;" class="action-column"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billing-table-body">
+                                    <!-- Rows added dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Table Add Row Action -->
+                        <div class="table-actions">
+                            <button type="button" class="add-row-btn" id="add-row-btn">
+                                <i class="fa-solid fa-plus"></i> Add Item Row
+                            </button>
+                        </div>
+
+                        <!-- Bottom Summary block -->
+                        <div class="quotation-totals-section">
+                            <div class="notes-container">
+                                <label for="bill-notes">Quotation Terms & Internal Notes</label>
+                                <textarea id="bill-notes" rows="4" placeholder="Enter special delivery instructions, motor configuration specs, warranty terms..."></textarea>
+                            </div>
+                            <div class="totals-container">
+                                <div class="total-row">
+                                    <span>SUB TOT:</span>
+                                    <span id="summary-sub-total">₹0.00</span>
+                                </div>
+                                <div class="total-row">
+                                    <span>CGS (GST 18%):</span>
+                                    <span id="summary-cgs">₹0.00</span>
+                                </div>
+                                <div class="total-row grand-total">
+                                    <span>TOTAL:</span>
+                                    <span id="summary-grand-total">₹0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Save & Print Buttons -->
+                        <div class="quotation-form-footer">
+                            <button type="button" class="form-btn clear-btn" id="clear-bill-btn">
+                                <i class="fa-solid fa-rotate-left"></i> Clear Invoice
+                            </button>
+                            <div class="action-right">
+                                <button type="button" class="form-btn save-btn" id="save-bill-btn">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save Quotation
+                                </button>
+                                <button type="button" class="form-btn print-btn" id="print-bill-btn">
+                                    <i class="fa-solid fa-print"></i> Print Invoice
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. DATA QUERY LOGIC (DQL) MODULE VIEW -->
+                <section id="view-dql" class="app-view">
+                    <div class="dql-filter-card">
+                        <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Historical Sales Queries (DQL)</h3>
+                        <p>Analyze and track products sold, volumes, prices, and revenue for the past 1.5 years.</p>
+                        
+                        <div class="filter-controls">
+                            <div class="form-group">
+                                <label for="dql-month-select">Select Report Month</label>
+                                <select id="dql-month-select" class="dql-dropdown">
+                                    <!-- Dynamic month dropdown going back 1.5 years -->
+                                </select>
+                            </div>
+                            <button id="dql-query-btn" class="dql-action-btn">
+                                <i class="fa-solid fa-sync"></i> Refresh Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Metrics Cards for DQL -->
+                    <div class="dql-metrics-grid">
+                        <div class="dql-metric-card">
+                            <span class="metric-label">Monthly Net Revenue</span>
+                            <span class="metric-value" id="dql-total-revenue">₹0.00</span>
+                            <span class="metric-trend" id="dql-revenue-share">Customer / Projects / Shops</span>
+                        </div>
+                        <div class="dql-metric-card">
+                            <span class="metric-label">Total Invoices Raised</span>
+                            <span class="metric-value" id="dql-invoices-count">0 Bills</span>
+                            <span class="metric-trend" id="dql-invoice-types">Customer (0) | Project (0) | Shop (0)</span>
+                        </div>
+                        <div class="dql-metric-card">
+                            <span class="metric-label">Products Transacted</span>
+                            <span class="metric-value" id="dql-products-count">0 items</span>
+                            <span class="metric-trend" id="dql-bestseller-text">Top seller: Motor</span>
+                        </div>
+                    </div>
+
+                    <!-- DQL Visual Graphs & Grid -->
+                    <div class="dql-visualizer-container">
+                        <!-- Chart container -->
+                        <div class="chart-panel">
+                            <h4>Sales Contribution & Trends</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="dql-sales-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Itemized Sales Performance Table -->
+                        <div class="sales-performance-panel">
+                            <h4>Product Sales & Revenue Breakdown</h4>
+                            <div class="dql-table-wrapper">
+                                <table class="dql-breakdown-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product Name</th>
+                                            <th style="width: 90px; text-align: center;">UMO</th>
+                                            <th style="width: 100px; text-align: right;">Qty Sold</th>
+                                            <th style="width: 130px; text-align: right;">Avg Price</th>
+                                            <th style="width: 140px; text-align: right;">Revenue Generated</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dql-breakdown-body">
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. SECURE SETTINGS MODULE VIEW -->
+                <section id="view-settings" class="app-view">
+                    <!-- Passcode Screen (Gate) -->
+                    <div class="settings-gate-container" id="settings-gate">
+                        <div class="gate-card">
+                            <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+                            <h3>Admin Security Gate</h3>
+                            <p>Access requires the secret administrator code.</p>
+                            <div class="gate-form">
+                                <input type="password" id="admin-passcode-input" placeholder="••••••••" maxlength="15">
+                                <button type="button" id="admin-login-btn">Unlock settings</button>
+                            </div>
+                            <div id="gate-error-msg" class="gate-error"></div>
+                            <small class="gate-hint">Tip: The default code is <strong>admin123</strong></small>
+                        </div>
+                    </div>
+
+                    <!-- Main Settings Screen (Protected content) -->
+                    <div class="settings-admin-panel" id="settings-content" style="display: none;">
+                        <div class="settings-header-action">
+                            <h3><i class="fa-solid fa-sliders"></i> Product Catalog & Discount Administration</h3>
+                            <div style="display:flex;gap:10px;align-items:center;">
+                                <button class="add-product-btn" id="open-product-modal-btn">
+                                    <i class="fa-solid fa-plus"></i> Add Product
+                                </button>
+                                <button id="lock-settings-btn" class="settings-lock-btn"><i class="fa-solid fa-lock"></i> Lock Panel</button>
+                            </div>
+                        </div>
+
+                        <!-- Category Accordion -->
+                        <div id="category-accordion">
+                            <!-- Rendered dynamically: Pipes, Fittings, Motors cards -->
+                        </div>
+
+                        <!-- System config sidebar -->
+                        <div class="settings-two-column" style="margin-top:24px;">
+                            <div class="settings-card">
+                                <h4>Change Admin Secret Code</h4>
+                                <div class="settings-form">
+                                    <div class="form-group">
+                                        <label for="new-passcode">New Security Code</label>
+                                        <input type="password" id="new-passcode" placeholder="Enter new secret code">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirm-passcode">Confirm Security Code</label>
+                                        <input type="password" id="confirm-passcode" placeholder="Re-enter new secret code">
+                                    </div>
+                                    <button class="settings-action-btn primary" id="update-passcode-btn">Update Admin Code</button>
+                                    <div id="passcode-change-msg" class="success-label"></div>
+                                </div>
+                            </div>
+                            <div class="settings-card">
+                                <h4>Database Maintenance</h4>
+                                <p class="config-text">Reset catalog items and clear all transaction histories to restore system defaults.</p>
+                                <button class="settings-action-btn danger" id="reset-database-btn">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Hard Reset Database
+                                </button>
+                                <div id="db-reset-msg" class="success-label"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal (Add/Edit) -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h4 id="product-modal-title">Add New Product</h4>
+                <button class="close-modal-btn" id="close-product-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="product-model-form">
+                    <input type="hidden" id="edit-product-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prod-category">Category</label>
+                            <select id="prod-category">
+                                <!-- populated via JS -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-subcategory">Sub-Category</label>
+                            <select id="prod-subcategory">
+                                <option value="">-- Select Category first --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-name">Product / Model Name</label>
+                        <input type="text" id="prod-name" placeholder="e.g. SWR Pipe 110mm" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prod-catcode">CAT Shortcut Code</label>
+                            <input type="text" id="prod-catcode" placeholder="e.g. SWR 110">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-uom">Unit of Measure</label>
+                            <select id="prod-uom">
+                                <option value="NOS">NOS</option>
+                                <option value="LENGTH">LENGTH</option>
+                                <option value="METER">METER</option>
+                                <option value="UNIT">UNIT</option>
+                                <option value="KG">KG</option>
+                                <option value="SET">SET</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prod-mrp">MRP (₹)</label>
+                            <input type="number" id="prod-mrp" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-basic">Basic Price (₹)</label>
+                            <input type="number" id="prod-basic" step="0.01" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="modal-btn secondary-btn" id="cancel-product-modal-btn">Cancel</button>
+                        <button type="submit" class="modal-btn primary-btn">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sub-Category Discount Modal -->
+    <div class="modal-overlay" id="sc-discount-modal">
+        <div class="modal-card" style="max-width:460px;">
+            <div class="modal-header">
+                <h4 id="sc-modal-title">Edit Discount – Sub-Category</h4>
+                <button class="close-modal-btn" id="close-sc-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="sc-discount-form">
+                    <input type="hidden" id="sc-edit-id">
+                    <p id="sc-modal-desc" style="color:var(--text-secondary);margin-bottom:16px;font-size:13px;"></p>
+                    <div class="discount-management-block">
+                        <h5>Default Discounts for this Sub-Category</h5>
+                        <div class="discount-form-grid">
+                            <div class="form-group">
+                                <label for="sc-cust-disc">Customer Disc %</label>
+                                <input type="number" id="sc-cust-disc" min="0" max="99" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="sc-proj-disc">Project Disc %</label>
+                                <input type="number" id="sc-proj-disc" min="0" max="99" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="sc-shop-disc">Shop Disc %</label>
+                                <input type="number" id="sc-shop-disc" min="0" max="99" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="modal-btn secondary-btn" id="cancel-sc-modal-btn">Cancel</button>
+                        <button type="submit" class="modal-btn primary-btn">Save Discounts</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Template Overlay (Fully designed, displayed during printing) -->
+    <div class="print-invoice-overlay" id="print-invoice-overlay" style="display: none;">
+        <div class="print-actions-bar">
+            <span>Quotation Invoice Print Preview (Sensitive fields hidden automatically)</span>
+            <div>
+                <button id="cancel-print-btn" class="print-act-btn sec"><i class="fa-solid fa-xmark"></i> Close Preview</button>
+                <button id="execute-print-btn" class="print-act-btn pri"><i class="fa-solid fa-print"></i> Trigger Print</button>
+            </div>
+        </div>
+        <div class="print-document" id="print-document-content">
+            <!-- Dynamically populated for printing -->
+        </div>
+    </div>
+
+    <!-- Core App Logic -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
